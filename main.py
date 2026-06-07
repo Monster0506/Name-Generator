@@ -96,55 +96,57 @@ async def read_index():
         <title>Random Word & Name Generator</title>
         <script src="https://cdn.tailwindcss.com"></script>
     </head>
-    <body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
-        <div class="max-w-2xl w-full bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 p-8 space-y-8">
-            <div class="text-center space-y-2">
-                <h1 class="text-4xl font-extrabold tracking bg-red-400 bg-clip-text text-transparent">
-                    Name Generator
-                </h1>
+    <body class="bg-[#0b0f19] text-slate-250 min-h-screen flex items-center justify-center p-12">
+        <div class="max-w-4xl w-full space-y-16 py-12">
+            
+            <div class="text-center">
+                <h1 class="text-4xl font-light tracking-tight text-white sm:text-5xl">Word Generator</h1>
             </div>
 
-            <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-705 space-y-6">
-                <div class="grid grid-cols-3 gap-2 bg-slate-950 p-1 rounded-lg">
-                    <button id="tab-name" onclick="setMode('name')" class="py-2.5 px-4 rounded-md text-sm font-semibold transition-all duration-200 bg-red-500 text-slate-950 font-bold shadow">
+            <div class="space-y-12">
+                <div class="flex gap-12 border-b border-slate-900 pb-4 justify-center">
+                    <button id="tab-name" class="tab-btn text-lg font-medium transition-all pb-4 border-b-2 border-red-500 text-white">
                         Names
                     </button>
-                    <button id="tab-noun" onclick="setMode('noun')" class="py-2.5 px-4 rounded-md text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200">
+                    <button id="tab-noun" class="tab-btn text-lg font-medium transition-all pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-300">
                         Nouns
                     </button>
-                    <button id="tab-adjective" onclick="setMode('adjective')" class="py-2.5 px-4 rounded-md text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200">
+                    <button id="tab-adjective" class="tab-btn text-lg font-medium transition-all pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-300">
                         Adjectives
                     </button>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <label for="count" class="text-sm font-medium text-slate-300">Quantity:</label>
-                        <input type="number" id="count" min="1" max="100" value="5" 
-                               class="w-20 px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-center text-red-400 focus:outline-none focus:border-red-400 font-bold">
+                <div class="flex flex-col sm:flex-row gap-12 items-center justify-between px-4">
+                    <div class="flex items-center gap-6">
+                        <label for="count" class="text-lg text-slate-400">Quantity</label>
+                        <input type="number" id="count" min="1" max="100" value="6" 
+                               class="w-24 bg-transparent border-b-2 border-slate-800 focus:border-red-500 text-2xl py-2 text-slate-100 focus:outline-none transition-colors text-center font-medium">
                     </div>
 
-                    <div id="name-options" class="flex items-center gap-3">
-                        <span class="text-sm font-medium text-slate-300">Style:</span>
-                        <button id="style-adj" onclick="toggleAdjective(true)" class="text-xs px-3 py-1.5 rounded-full border border-red-500 bg-red-950/40 text-red-300 transition-all font-semibold">
+                    <div id="name-options" class="flex items-center gap-4">
+                        <span class="text-lg text-slate-400 mr-2">Style</span>
+                        <button id="style-adj" class="text-base px-6 py-3 rounded-lg bg-slate-900 text-slate-200 hover:text-white transition-colors">
                             Adj + Noun
                         </button>
-                        <button id="style-noun" onclick="toggleAdjective(false)" class="text-xs px-3 py-1.5 rounded-full border border-slate-700 bg-transparent text-slate-400 transition-all font-semibold">
+                        <button id="style-noun" class="text-base px-6 py-3 rounded-lg text-slate-500 hover:text-slate-300 transition-colors">
                             Noun + Noun
                         </button>
                     </div>
                 </div>
 
-                <button onclick="generate()" class="w-full bg-red-400 hover:red-300 text-slate-950 font-bold py-3.5 px-6 rounded-xl transition duration-300 ease-in-out transform hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-red-500/10">
-                    Generate Items
+                <button id="btn-generate" class="w-full bg-red-600 hover:bg-red-500 text-white font-medium text-lg py-5 rounded-2xl transition duration-200 shadow-lg shadow-red-950/20">
+                    Generate
                 </button>
             </div>
 
-            <div class="space-y-4">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Output Stream</h3>
-                <div id="output-wrapper" class="min-h-[140px] bg-slate-950 border border-slate-700/80 rounded-xl p-4 flex flex-col items-center justify-center transition-all duration-300">
-                    <p id="placeholder-text" class="text-slate-500 text-sm">Press generate</p>
-                    <div id="results-container" class="w-full hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div class="space-y-6 pt-6">
+                <span class="text-sm font-bold uppercase tracking-widest text-slate-600 block text-center sm:text-left">Results</span>
+                
+                <div id="output-wrapper" class="py-4">
+                    <p id="placeholder-text" class="text-slate-600 text-lg hidden">No items generated yet.</p>
+                    
+                    <div id="results-container" class="flex flex-wrap gap-x-12 gap-y-8 justify-center sm:justify-start">
+                    </div>
                 </div>
             </div>
         </div>
@@ -153,46 +155,58 @@ async def read_index():
             let activeMode = 'name';
             let useAdjective = true;
 
+            const tabs = ['name', 'noun', 'adjective'];
+            const nameOptionsContainer = document.getElementById('name-options');
+            const placeholder = document.getElementById('placeholder-text');
+            const container = document.getElementById('results-container');
+            const countInput = document.getElementById('count');
+            const styleAdjBtn = document.getElementById('style-adj');
+            const styleNounBtn = document.getElementById('style-noun');
+            const generateBtn = document.getElementById('btn-generate');
+
+            tabs.forEach(mode => {
+                document.getElementById(`tab-${mode}`).addEventListener('click', () => setMode(mode));
+            });
+
+            styleAdjBtn.addEventListener('click', () => toggleAdjective(true));
+            styleNounBtn.addEventListener('click', () => toggleAdjective(false));
+            generateBtn.addEventListener('click', generate);
+
             function setMode(mode) {
                 activeMode = mode;
                 
-                ['name', 'noun', 'adjective'].forEach(m => {
+                tabs.forEach(m => {
                     const btn = document.getElementById(`tab-${m}`);
                     if (m === mode) {
-                        btn.className = "py-2.5 px-4 rounded-md text-sm font-bold transition-all duration-200 bg-red-500 text-slate-950 shadow";
+                        btn.className = "tab-btn text-lg font-medium transition-all pb-4 border-b-2 border-red-500 text-white";
                     } else {
-                        btn.className = "py-2.5 px-4 rounded-md text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200";
+                        btn.className = "tab-btn text-lg font-medium transition-all pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-300";
                     }
                 });
 
-                const nameOptions = document.getElementById('name-options');
                 if (mode === 'name') {
-                    nameOptions.classList.remove('hidden');
+                    nameOptionsContainer.classList.remove('invisible');
                 } else {
-                    nameOptions.classList.add('hidden');
+                    nameOptionsContainer.classList.add('invisible');
                 }
             }
 
             function toggleAdjective(value) {
                 useAdjective = value;
-                const adjBtn = document.getElementById('style-adj');
-                const nounBtn = document.getElementById('style-noun');
                 
                 if (value) {
-                    adjBtn.className = "text-xs px-3 py-1.5 rounded-full border border-red-500 bg-red-950/40 text-red-300 font-semibold transition-all";
-                    nounBtn.className = "text-xs px-3 py-1.5 rounded-full border border-slate-700 bg-transparent text-slate-400 font-semibold transition-all";
+                    styleAdjBtn.className = "text-base px-6 py-3 rounded-lg bg-slate-900 text-slate-200 hover:text-white transition-colors";
+                    styleNounBtn.className = "text-base px-6 py-3 rounded-lg text-slate-500 hover:text-slate-300 transition-colors";
                 } else {
-                    adjBtn.className = "text-xs px-3 py-1.5 rounded-full border border-slate-700 bg-transparent text-slate-400 font-semibold transition-all";
-                    nounBtn.className = "text-xs px-3 py-1.5 rounded-full border border-red-500 bg-red-950/40 text-red-300 font-semibold transition-all";
+                    styleAdjBtn.className = "text-base px-6 py-3 rounded-lg text-slate-500 hover:text-slate-300 transition-colors";
+                    styleNounBtn.className = "text-base px-6 py-3 rounded-lg bg-slate-900 text-slate-200 hover:text-white transition-colors";
                 }
             }
 
             async function generate() {
-                const count = document.getElementById('count').value || 1;
-                const container = document.getElementById('results-container');
-                const placeholder = document.getElementById('placeholder-text');
-                const wrapper = document.getElementById('output-wrapper');
+                const count = countInput.value || 1;
 
+                placeholder.innerHTML = '<span class="text-slate-600 text-lg animate-pulse">Running query...</span>';
                 placeholder.classList.remove('hidden');
                 container.classList.add('hidden');
 
@@ -203,22 +217,21 @@ async def read_index():
 
                 try {
                     const response = await fetch(url);
-                    if (!response.ok) throw new Error('Failed fetching data');
+                    if (!response.ok) throw new Error();
                     const data = await response.json();
 
                     container.innerHTML = '';
                     data.forEach(item => {
-                        const wordDiv = document.createElement('div');
-                        wordDiv.className = "bg-slate-900 border border-slate-800 hover:border-red-505/50 px-4 py-3 rounded-lg text-center text-slate-200 text-sm font-medium tracking-wide shadow-md transition-all truncate select-all cursor-pointer before:content-[''] hover:text-red-300";
+                        const wordDiv = document.createElement('span');
+                        wordDiv.className = "text-slate-200 hover:text-red-400 text-xl sm:text-2xl font-light tracking-wide transition-colors cursor-pointer select-all";
                         wordDiv.textContent = item;
                         container.appendChild(wordDiv);
                     });
 
                     placeholder.classList.add('hidden');
                     container.classList.remove('hidden');
-                    wrapper.className = "min-h-[140px] bg-slate-950 border border-slate-700 rounded-xl p-4 flex flex-col items-start transition-all duration-300";
                 } catch (error) {
-                    placeholder.innerHTML = `<span class="text-rose-400">Error generating items. Call aborted.</span>`;
+                    placeholder.innerHTML = `<span class="text-rose-500 text-lg">Failed to fetch server responses.</span>`;
                 }
             }
         </script>
