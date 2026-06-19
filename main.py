@@ -1,17 +1,16 @@
 from contextlib import asynccontextmanager
 import random
-from typing import List
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
 import httpx
 
-NOUN_LIST_URL = "https://gist.githubusercontent.com/creikey/42d23d1eec6d764e8a1d9fe7e56915c6/raw/b07de0068850166378bc3b008f9b655ef169d354/top-1000-nouns.txt"
+NOUN_LIST_URL = "https://www.desiquintans.com/downloads/nounlist/nounlist.txt"
 ADJECTIVE_LIST_URL = "https://gist.githubusercontent.com/hugsy/8910dc78d208e40de42deb29e62df913/raw/eec99c5597a73f6a9240cab26965a8609fa0f6ea/english-adjectives.txt"
 
 WORDS_DB = {"nouns": [], "adjectives": []}
 
 
-async def fetch_words(client: httpx.AsyncClient, url: str) -> List[str]:
+async def fetch_words(client: httpx.AsyncClient, url: str) -> list[str]:
     """Asynchronously fetches and cleans words from a remote text file."""
     try:
         response = await client.get(url, timeout=10.0)
@@ -50,7 +49,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
-@app.get("/noun", response_model=List[str])
+@app.get("/noun", response_model=list[str])
 def get_noun(count: int = Query(default=1, ge=1, le=1000)):
     if not WORDS_DB["nouns"]:
         raise HTTPException(
@@ -59,7 +58,7 @@ def get_noun(count: int = Query(default=1, ge=1, le=1000)):
     return random.choices(WORDS_DB["nouns"], k=count)
 
 
-@app.get("/adjective", response_model=List[str])
+@app.get("/adjective", response_model=list[str])
 def get_adjective(count: int = Query(default=1, ge=1, le=1000)):
     if not WORDS_DB["adjectives"]:
         raise HTTPException(
@@ -68,7 +67,7 @@ def get_adjective(count: int = Query(default=1, ge=1, le=1000)):
     return random.choices(WORDS_DB["adjectives"], k=count)
 
 
-@app.get("/name", response_model=List[str])
+@app.get("/name", response_model=list[str])
 def get_name(
     count: int = Query(default=1, ge=1, le=1000), adjective: bool = False
 ):
